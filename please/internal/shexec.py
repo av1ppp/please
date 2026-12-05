@@ -5,11 +5,13 @@ from subprocess import run as subprocess_run
 from sys import stderr, stdout
 
 if typing.TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from .types import Environment, PathLike
 
 
 def shexec(
-    args: list[PathLike] | PathLike,
+    args: Sequence[PathLike] | PathLike,
     env: Environment | None = None,
     cwd: PathLike | None = None,
     timeout: float | None = None,
@@ -32,7 +34,7 @@ def shexec(
     )
 
 
-def _build_args(args: list[PathLike] | PathLike) -> str:
+def _build_args(args: Sequence[PathLike] | PathLike) -> str:
     if isinstance(args, str):
         return args
     if isinstance(args, Path):
